@@ -1,12 +1,14 @@
 library(TCGAbiolinks)
 
-# project_id <- "TCGA-GBM"
-# project_id <- "TCGA-LGG"
-project_id <- "CPTAC-3"
+config <- snakemake@config
+project_id <- config[["project_id"]]
+data_directory <- config[["data_dir"]]
+results_directory <- config[["results_dir"]]
+files_per_chunk <- as.integer(config[["files_per_chunk"]])
+output_rds <- snakemake@output[[1]]
 
-data_directory <- "data"
-results_directory <- "results"
-files_per_chunk <- 20
+dir.create(data_directory, showWarnings = FALSE, recursive = TRUE)
+dir.create(results_directory, showWarnings = FALSE, recursive = TRUE)
 
 query <- GDCquery(
   project = project_id,
@@ -35,6 +37,6 @@ se <- GDCprepare(
 
 saveRDS(
   object = se,
-  file = file.path(results_directory, paste0(project_id, ".rds")),
+  file = output_rds,
   compress = TRUE
 )

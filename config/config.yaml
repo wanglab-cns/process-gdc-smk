@@ -1,0 +1,4 @@
+project_id: "TCGA-GBM"
+data_dir: "data"
+results_dir: "results"
+files_per_chunk: 20

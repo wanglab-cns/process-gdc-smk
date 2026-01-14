@@ -1,0 +1,17 @@
+from pathlib import Path
+
+configfile: "config/config.yaml"
+
+RESULTS_DIR = config["results_dir"]
+PROJECT_ID = config["project_id"]
+SCRIPT = Path(workflow.basedir) / "scripts" / "gdc_process.R"
+
+rule all:
+    input:
+        f"{RESULTS_DIR}/{PROJECT_ID}.rds"
+
+rule gdc_process:
+    output:
+        rds=f"{RESULTS_DIR}/{PROJECT_ID}.rds"
+    script:
+        str(SCRIPT)
