@@ -1,0 +1,11 @@
+[workspace]
+channels = ["conda-forge", "bioconda"]
+name = "process-gdc-smk"
+platforms = ["linux-64", "osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+bioconductor-tcgabiolinks = { version = ">=2.34.0,<3", channel = "bioconda" }
+snakemake = ">=9.14.6,<10"
